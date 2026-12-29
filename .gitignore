@@ -1,0 +1,11 @@
+# Tệp tự sinh khi đóng gói web (tạo lại bằng python -X utf8 cong-cu/an_toan.py dong-goi)
+site/
+Quản lý học tập.zip
+*.zip
+
+# Tệp tạm của công cụ và hệ thống
+.claude/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

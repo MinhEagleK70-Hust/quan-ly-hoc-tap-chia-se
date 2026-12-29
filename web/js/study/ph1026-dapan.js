@@ -1,0 +1,160 @@
+/* PH1026: đáp án câu lý thuyết cho phần Tự luận, Câu hỏi và Đề thi. Nguồn: PH1026_Review_EN.html (ngày 24/12/2026); bản tiếng Anh giữ nguyên, bản tiếng Việt dịch từ đó.
+   Mỗi chủ đề: y = chương trong Young & Freedman, f = công thức chính (chuỗi hoặc [công thức, ghi chú Việt, ghi chú Anh]),
+   qA, qB = nội dung câu hỏi [Việt, Anh], A, B = 5 dòng trả lời [Việt, Anh]. ==...== là từ khóa. † là công thức chuẩn nhưng không đánh số trong Young & Freedman. */
+{
+  const r = String.raw;
+  STUDY.answers('PH1026', {
+    vd: {
+      y: '22', f: [r`\oint \vec{E}\cdot d\vec{A}=\frac{Q_{\text{encl}}}{\varepsilon_{0}}`, r`E_{\perp }=\frac{\sigma }{\varepsilon_{0}}`],
+      qA: [r`Điều kiện cân bằng, phân bố điện tích, chứng minh điện trường ở mặt ngoài`, r`Equilibrium conditions, charge distribution, derivation of the surface field`],
+      A: [
+        [r`==Cân bằng tĩnh điện==: điện tích không còn chuyển động có hướng, nên $\vec E = 0$ ở mọi điểm bên trong và $E_\parallel = 0$ trên bề mặt.`, r`==Electrostatic equilibrium==: no net motion of charge, so $\vec{E}=0$ everywhere inside and $E_{\parallel }=0$ at the surface.`],
+        [r`==Điện tích thừa nằm trên mặt==: mặt Gauss lấy ngay dưới bề mặt có $\vec E = 0$, nên $Q_{\text{encl}} = 0$. $\sigma$ lớn nhất ở chỗ nhọn.`, r`==Excess charge on the surface==: a Gaussian surface just inside has $\vec{E}=0$, so $Q_{\text{encl}}=0$. $\sigma$ is largest at sharp points.`],
+        [r`==Điện trường vuông góc với mặt==: nếu có thành phần tiếp tuyến thì điện tích tự do bị đẩy dọc bề mặt, không còn cân bằng.`, r`==Field perpendicular to surface==: a tangential component would push free charges along the surface, so no equilibrium.`],
+        [r`==Chứng minh (hình trụ Gauss)==: thông lượng chỉ đi ra qua đáy ngoài: $E_\perp A = \frac{\sigma A}{\varepsilon_0} \Rightarrow E_\perp = \frac{\sigma}{\varepsilon_0}$.`, r`==Derivation (Gaussian cylinder)==: flux leaves only through the outer face: $E_{\perp }A=\frac{\sigma A}{\varepsilon_{0}}\Rightarrow E_{\perp }=\frac{\sigma }{\varepsilon_{0}}$.`],
+        [r`==Hướng==: ra ngoài nếu $\sigma > 0$, vào trong nếu $\sigma < 0$.`, r`==Direction==: outward if $\sigma >0$, inward if $\sigma <0$.`],
+      ],
+      qB: [r`Chắn tĩnh điện: nguyên lý và tác dụng bảo vệ`, r`Electrostatic shielding: principle and protection`],
+      B: [
+        [r`==Phân bố lại điện tích==: điện trường ngoài làm electron tự do dịch chuyển, để lại điện tích cảm ứng âm và dương ở hai phía đối diện.`, r`==Charge redistribution==: the external field moves free electrons, leaving induced − and + charges on opposite sides.`],
+        [r`==Triệt tiêu==: electron ngừng dịch chuyển khi $\vec E_{\text{ngoài}} + \vec E_{\text{cảm ứng}} = 0$ trong kim loại và trong khoang rỗng.`, r`==Cancellation==: motion stops when $\vec{E}_{\text{ext}}+\vec{E}_{\text{induced}}=0$ in the metal and in the empty cavity.`],
+        [r`==Lồng Faraday, máy bay==: dòng sét chạy ở vỏ ngoài, bên trong đẳng thế nên người ở trong an toàn.`, r`==Faraday cage, aircraft==: lightning current stays on the outer shell; the interior is an equipotential, so people are safe.`],
+        [r`==Phòng MRI, thiết bị điện tử==: vỏ kim loại chặn nhiễu sóng vô tuyến từ ngoài, bảo vệ các tín hiệu yếu.`, r`==MRI room, electronics==: a metal enclosure keeps outside radio-frequency noise away from weak signals.`],
+        [r`==Giới hạn==: lỗ hở phải nhỏ hơn nhiều so với bước sóng. Đồng không chặn được từ trường tĩnh.`, r`==Limits==: holes must be much smaller than the wavelength; copper does not block a static magnetic field.`],
+      ],
+    },
+    dt: {
+      y: '23', f: [r`W_{a\to b}=U_{a}-U_{b}=-\Delta U`, r`V=\frac{U}{q_{0}}`, r`V_{a}-V_{b}=\int_{a}^{b}\vec{E}\cdot d\vec{l}`, r`\vec{E}=-\vec\nabla V`, r`V=\frac{1}{4\pi \varepsilon_{0}}\sum_{i}\frac{q_{i}}{r_{i}}`],
+      qA: [r`Công, thế năng và điện thế; gradien điện thế; so sánh V và E; vật dẫn đẳng thế`, r`Work, energy and potential; potential gradient; V versus E; equipotential conductor`],
+      A: [
+        [r`==Dấu của công==: $W_{a\to b} = -\Delta U = -q_0\Delta V$. Điện trường sinh công dương thì $U$ giảm, giống như vật rơi.`, r`==Sign of work==: $W_{a\to b}=-\Delta U=-q_{0}\Delta V$. Positive work by the field means $U$ decreases, like a falling body.`],
+        [r`==Gradien điện thế==: $E_x = -\frac{\partial V}{\partial x}$. $\vec E$ chỉ về phía $V$ giảm nhanh nhất, độ lớn bằng số vôn giảm trên mỗi mét.`, r`==Potential gradient==: $E_{x}=-\frac{\partial V}{\partial x}$. $\vec{E}$ points where $V$ drops fastest; its magnitude is the drop in volts per metre.`],
+        [r`==So sánh==: $\vec E$ là vectơ, lực trên một đơn vị điện tích (V/m). $V$ là số, năng lượng trên một đơn vị điện tích (J/C), gốc 0 chọn tùy ý.`, r`==Compare==: $\vec{E}$ is a vector, force per charge (V/m). $V$ is a scalar, energy per charge (J/C), with an arbitrary zero.`],
+        [r`==Chồng chất==: cộng các $V_i$ như số thường, rồi dùng $\vec E = -\vec\nabla V$. Dễ hơn cộng vectơ.`, r`==Superposition==: add $V_{i}$ as plain numbers, then use $\vec{E}=-\vec\nabla V$. This is easier than adding vectors.`],
+        [r`==Vật dẫn là khối đẳng thế==: $V_a - V_b = \int \vec E\cdot d\vec l = 0$, vì bên trong $\vec E = 0$ và trên mặt $\vec E \perp d\vec l$.`, r`==Conductor is equipotential==: $V_{a}-V_{b}=\int \vec{E}\cdot d\vec{l}=0$, as $\vec{E}=0$ inside and $\vec{E} \perp d\vec{l}$ on the surface.`],
+      ],
+      qB: [r`ECG/EEG, màn hình cảm ứng, lớp oxit trong FET và bộ nhớ flash`, r`ECG/EEG, touchscreens, oxide layers in FETs and flash memory`],
+      B: [
+        [r`==ECG/EEG (thụ động)==: tim hoặc não hoạt động như một lưỡng cực thay đổi theo thời gian. Điện cực trên da đo $\Delta V$, cho biết độ mạnh, hướng và thời điểm.`, r`==ECG/EEG (passive)==: the heart or brain acts as a changing dipole; skin electrodes read $\Delta V$, giving its strength, direction, timing.`],
+        [r`==Màn hình cảm ứng (chủ động)==: máy tự đặt điện áp, ngón tay làm đổi $C$ tại chỗ chạm. Chỗ có $\Delta C$ lớn nhất là vị trí chạm.`, r`==Touchscreen (active)==: the device applies a voltage; a finger changes the local $C$, and the largest $\Delta C$ gives the position.`],
+        [r`==Điện trường trong oxit==: $E = V/d$. Ví dụ 1 V trên lớp dày 1,2 nm cho $8{,}3\times10^8$ V/m, gần mức đánh thủng của SiO₂ (khoảng $10^9$ V/m).`, r`==Oxide field==: $E=V/d$. Example: 1 V across 1.2 nm gives $8.3\times 10^{8}$ V/m, close to SiO₂ breakdown (about $10^{9}$ V/m).`],
+        [r`==Xuyên hầm==: $d$ nhỏ hơn hoặc $V$ lớn hơn làm $E$ tăng, nên xuyên hầm và dòng rò tăng rất nhanh. Bộ nhớ flash dùng chính điều này để ghi và xóa.`, r`==Tunnelling==: smaller $d$ or larger $V$ raises $E$, so tunnelling and leakage current grow steeply. Flash uses this to write and erase.`],
+        [r`==Giới hạn ở cỡ nano==: $E$ lớn dễ đánh thủng oxit. Vì $C = K\varepsilon_0A/d$, oxit có $K$ cao được phép dày hơn mà vẫn giữ nguyên $C$.`, r`==Nanoscale limit==: high $E$ risks oxide breakdown. With $C=K\varepsilon_{0}A/d$, a high-$K$ oxide can be thicker at the same $C$.`],
+      ],
+    },
+    tu: {
+      y: '24', f: [r`C=\frac{Q}{V_{ab}}=\varepsilon_{0}\frac{A}{d}`, r`U=\frac{Q^{2}}{2C}=\frac{1}{2}CV^{2}=\frac{1}{2}QV`, r`u=\frac{1}{2}\varepsilon_{0}E^{2}`],
+      qA: [r`Chứng minh và ý nghĩa của mật độ năng lượng`, r`Derivation and meaning of energy density`],
+      A: [
+        [r`==Năng lượng tích trữ== là công nạp điện cho hai bản: $U = \int_0^Q\frac qC\,dq = \frac{Q^2}{2C} = \frac12CV^2$.`, r`==Stored energy==: work done to charge the plates, $U=\int_{0}^{Q}\frac{q}{C}\,dq=\frac{Q^{2}}{2C}=\frac{1}{2}CV^{2}$.`],
+        [r`==Chứng minh==: thay $C = \varepsilon_0\frac Ad$ và $V = Ed$ được $U = \frac12\varepsilon_0E^2(Ad)$. Chia cho thể tích $Ad$: $u = \frac12\varepsilon_0E^2$.`, r`==Derivation==: put $C=\varepsilon_{0}\frac{A}{d}$ and $V=Ed$: $U=\frac{1}{2}\varepsilon_{0}E^{2}(Ad)$. Divide by the volume $Ad$: $u=\frac{1}{2}\varepsilon_{0}E^{2}$.`],
+        [r`==Ý nghĩa==: năng lượng trên một đơn vị thể tích (J/m³) tại một điểm trong điện trường. $E$ gấp đôi thì $u$ gấp bốn.`, r`==Meaning==: energy per unit volume (J/m³) at a point in the field. Doubling $E$ gives four times $u$.`],
+        [r`==Năng lượng nằm trong điện trường==: kéo hai bản đã ngắt nguồn ra xa thêm $\Delta d$. $E$ không đổi, và công bỏ ra đúng bằng $u$ × phần thể tích điện trường mới.`, r`==Energy is in the field==: pull isolated plates apart by $\Delta d$. $E$ stays constant and the work equals $u$ × the new field volume.`],
+        [r`==Bằng chứng thêm==: sóng điện từ mang năng lượng qua chân không, nơi không có điện tích nào.`, r`==Further support==: electromagnetic waves carry energy through vacuum, where there are no charges.`],
+      ],
+      qB: [r`Siêu tụ so với pin; ô nhớ DRAM`, r`Supercapacitors versus batteries; DRAM`],
+      B: [
+        [r`==Cơ chế==: siêu tụ giữ ion trên bề mặt điện cực xốp, pin tích năng lượng bằng phản ứng hóa học.`, r`==Mechanism==: a supercapacitor holds ions on porous electrode surfaces; a battery stores energy in chemical reactions.`],
+        [r`==Tốc độ==: siêu tụ sạc từ vài giây đến vài phút, khoảng $10^6$ chu kỳ. Pin thường mất một giờ trở lên, khoảng $10^3$ chu kỳ.`, r`==Rate==: supercapacitor, seconds to minutes and about $10^{6}$ cycles; battery, often an hour or more and about $10^{3}$ cycles.`],
+        [r`==Mật độ năng lượng==: siêu tụ khoảng 5–10 Wh/kg, pin Li-ion khoảng 150–250 Wh/kg.`, r`==Energy density==: supercapacitor about 5–10 Wh/kg; Li-ion battery about 150–250 Wh/kg.`],
+        [r`==Cấp năng lượng nhanh==: không có phản ứng chậm và $R$ nhỏ, nên $\tau = RC$ ngắn, công suất cao. Hợp với tăng tốc và phanh.`, r`==Rapid delivery==: no slow reaction and small $R$, so $\tau =RC$ is short and power is high. Good for acceleration and braking.`],
+        [r`==Ô nhớ DRAM==: một transistor + một tụ. Có điện tích = 1, không có = 0. Điện tích rò dần nên phải ==làm tươi== định kỳ.`, r`==DRAM cell==: one transistor + one capacitor; charged = 1, uncharged = 0. Charge leaks, so it needs periodic ==refresh==.`],
+      ],
+    },
+    mg: {
+      y: '27', f: [r`\vec{F}=q(\vec{E}+\vec{v}\times \vec{B})`, r`F=|q|vB\,\sin \phi`, r`R=\frac{mv}{|q|B}`, [r`v=\frac{E}{B}`, 'bộ lọc vận tốc', 'velocity selector']],
+      qA: [r`Lực Lorentz; tác dụng của điện trường và từ trường; hai người quan sát`, r`Lorentz force; electric versus magnetic effects; two observers`],
+      A: [
+        [r`==Điện tích đứng yên==: chỉ chịu lực điện $q\vec E$. Lực từ bằng 0 vì $v = 0$.`, r`==Charge at rest==: only the electric force $q\vec{E}$ acts; the magnetic force is zero because $v=0$.`],
+        [r`==Điện tích chuyển động, trong điện trường==: lực dọc theo $\vec E$, không phụ thuộc $\vec v$. Lực này sinh công được và làm đổi tốc độ.`, r`==Moving charge, electric field==: force along $\vec{E}$, independent of $\vec{v}$; it can do work and change the speed.`],
+        [r`==Điện tích chuyển động, trong từ trường==: lực vuông góc với $\vec v$ và $\vec B$, ==không sinh công==, chỉ làm đổi hướng.`, r`==Moving charge, magnetic field==: force perpendicular to $\vec{v}$ and $\vec{B}$; it does ==no work== and only changes direction.`],
+        [r`==Người trong phòng thí nghiệm== (chỉ có $\vec B$): thấy điện tích chuyển động, giải thích nó bị lệch do lực từ $q\vec v\times\vec B$.`, r`==Lab observer== (only $\vec{B}$ present): sees a moving charge and explains the deflection by a magnetic force $q\vec{v}\times \vec{B}$.`],
+        [r`==Người đi cùng điện tích==: thấy $v = 0$, nên cũng lực đó phải là lực điện, $\vec E' \approx \vec v\times\vec B$ ($v \ll c$). $\vec E$ và $\vec B$ ==phụ thuộc hệ quy chiếu==.`, r`==Co-moving observer==: sees $v=0$, so the same force must be electric, $\vec E'\approx \vec{v}\times \vec{B}$ ($v\ll c$). $\vec{E}$ and $\vec{B}$ are ==frame-dependent==.`],
+      ],
+      qB: [r`Khối phổ kế: bán kính và khối lượng ion`, r`Mass spectrometer: radius and ion mass`],
+      B: [
+        [r`==Chuyển động tròn==: với $\vec v \perp \vec B$, lực luôn vuông góc với $\vec v$, nên tốc độ không đổi và quỹ đạo là đường tròn.`, r`==Circular motion==: with $\vec{v} \perp \vec{B}$, the force is always perpendicular to $\vec{v}$, so speed is constant and the path is a circle.`],
+        [r`==Chứng minh (định luật II Newton)==: $|q|vB = m\frac{v^2}{R} \Rightarrow R = \frac{mv}{|q|B}$.`, r`==Derivation (Newton's second law)==: $|q|vB=m\frac{v^{2}}{R}\Rightarrow R=\frac{mv}{|q|B}$.`],
+        [r`==Khi biết tốc độ==: bộ lọc vận tốc chỉ cho qua ion có $v = \frac{E}{B_1}$. Đo $R$ trong từ trường $B$, suy ra $m = \frac{|q|BR}{v}$.`, r`==Known speed==: a velocity selector passes only ions with $v=\frac{E}{B_{1}}$. Measure $R$ in the field $B$, then $m=\frac{|q|BR}{v}$.`],
+        [r`==Khi biết điện áp tăng tốc==: $|q|V = \frac12mv^2$ cho $\frac{m}{|q|} = \frac{B^2R^2}{2V}$.`, r`==Known accelerating voltage==: $|q|V=\frac{1}{2}mv^{2}$ gives $\frac{m}{|q|}=\frac{B^{2}R^{2}}{2V}$.`],
+        [r`==Không cần cân==: phép đo dựa vào ==quán tính==, không dựa vào trọng lượng. Cùng $q$ và $v$ thì ion nặng hơn có $R$ lớn hơn. Phải biết $q$.`, r`==No balance needed==: it uses ==inertia==, not weight. For equal $q$ and $v$, a heavier ion has a larger $R$. $q$ must be known.`],
+      ],
+    },
+    cu: {
+      y: '29', f: [r`\mathcal{E} =-\frac{d\Phi_{B}}{dt}`, r`\oint \vec{E}\cdot d\vec{l}=-\frac{d\Phi_{B}}{dt}`, r`\mathcal{E} =vBL`, r`\vec{F}=I\vec{l}\times \vec{B}`],
+      qA: [r`Trường tĩnh điện so với điện trường cảm ứng`, r`Electrostatic field versus induced electric field`],
+      A: [
+        [r`==Nguồn gốc==: trường tĩnh điện do điện tích đứng yên, trường cảm ứng do từ trường biến thiên.`, r`==Origin==: electrostatic field from charges at rest; induced field from a changing magnetic field.`],
+        [r`==Đường sức==: trường tĩnh điện đi từ điện tích + đến điện tích −, trường cảm ứng là ==vòng khép kín==.`, r`==Field lines==: electrostatic lines start on + and end on − charges; induced lines form ==closed loops==.`],
+        [r`==Lưu số==: trường tĩnh điện $\oint\vec E\cdot d\vec l = 0$. Trường cảm ứng $\oint\vec E\cdot d\vec l = -\frac{d\Phi_B}{dt}$, nói chung khác 0.`, r`==Circulation==: electrostatic $\oint \vec{E}\cdot d\vec{l}=0$; induced $\oint \vec{E}\cdot d\vec{l}=-\frac{d\Phi_{B}}{dt}$, generally not zero.`],
+        [r`==Điện thế==: trường tĩnh điện là trường ==bảo toàn==, $\vec E = -\vec\nabla V$. Trường cảm ứng ==không bảo toàn==, không có điện thế vô hướng.`, r`==Potential==: electrostatic is ==conservative==, $\vec{E}=-\vec\nabla V$; an induced field is ==nonconservative==, with no scalar potential.`],
+        [r`==Vì sao (Faraday)==: công trên một vòng là $q\oint\vec E\cdot d\vec l = -q\frac{d\Phi_B}{dt} \ne 0$, còn lực bảo toàn phải cho bằng 0.`, r`==Why (Faraday)==: work per loop is $q\oint \vec{E}\cdot d\vec{l}=-q\frac{d\Phi_{B}}{dt} \ne 0$; a conservative force would give zero.`],
+      ],
+      qB: [r`Phanh dòng Foucault so với phanh tái sinh`, r`Eddy-current braking versus regenerative braking`],
+      B: [
+        [r`==Faraday==: từ thông thay đổi ở phần tấm kim loại đang vào và đang ra khỏi từ trường, sinh suất điện động tạo ra ==dòng Foucault== chạy vòng.`, r`==Faraday==: flux changes in the parts of the plate entering and leaving the field, so an emf drives circulating ==eddy currents==.`],
+        [r`==Lenz==: dòng này chống lại sự thay đổi từ thông, nên lực $I\vec l\times\vec B$ lên nó ==ngược chiều chuyển động==.`, r`==Lenz==: the currents oppose the flux change, so the force $I\vec{l}\times \vec{B}$ on them is ==opposite to the motion==.`],
+        [r`==Ảnh hưởng của B và v==: $I = \frac{vBL}{R}$ nên $F = ILB = \frac{B^2L^2v}{R}$. Lực tăng theo $B^2$, và tăng theo $v$ khi tốc độ thấp.`, r`==Effect of B and v==: $I=\frac{vBL}{R}$, so $F=ILB=\frac{B^{2}L^{2}v}{R}$. Force grows as $B^{2}$, and as $v$ at low speed.`],
+        [r`==Giới hạn==: $F \to 0$ khi $v \to 0$, nên cần phanh ma sát để giữ tàu đứng yên. Ở tốc độ rất cao, lực đạt cực đại rồi giảm.`, r`==Limits==: $F\to 0$ as $v\to 0$, so friction brakes must hold the train; at very high speed the force peaks and then falls.`],
+        [r`==Năng lượng==: phanh Foucault, động năng → điện năng → ==nhiệt== (mất đi). Phanh tái sinh, động năng → điện năng → ==pin== (dùng lại được một phần).`, r`==Energy==: eddy brake, kinetic → electrical → ==heat== (lost). Regenerative, kinetic → electrical → ==battery== (partly reused).`],
+      ],
+    },
+    rl: {
+      y: '14, 30, 31', f: [r`\frac{d^{2}q}{dt^{2}}+\frac{R}{L}\,\frac{dq}{dt}+\frac{1}{LC}q=0`, r`\omega'=\sqrt{\frac{1}{LC}-\frac{R^{2}}{4L^{2}}}`, r`\omega_{0}=\frac{1}{\sqrt{LC}}`, [r`Q=\frac{\omega_{0}L}{R}`, '†', '†']],
+      qA: [r`Phương trình vi phân, tương ứng điện và cơ, vai trò của R, L, C`, r`Differential equations, electrical–mechanical analogy, roles of R, L, C`],
+      A: [
+        [r`==Mạch điện (quy tắc vòng Kirchhoff)==: $-iR - L\frac{di}{dt} - \frac qC = 0$ với $i = \frac{dq}{dt} \Rightarrow L\frac{d^2q}{dt^2} + R\frac{dq}{dt} + \frac qC = 0$.`, r`==Circuit (Kirchhoff loop rule)==: $-iR-L\frac{di}{dt}-\frac{q}{C}=0$ with $i=\frac{dq}{dt}\Rightarrow L\frac{d^{2}q}{dt^{2}}+R\frac{dq}{dt}+\frac{q}{C}=0$.`],
+        [r`==Dao động cơ (Newton)==: $-kx - b\frac{dx}{dt} = m\frac{d^2x}{dt^2} \Rightarrow m\frac{d^2x}{dt^2} + b\frac{dx}{dt} + kx = 0$. Cùng dạng.`, r`==Oscillator (Newton)==: $-kx-b\frac{dx}{dt}=m\frac{d^{2}x}{dt^{2}}\Rightarrow m\frac{d^{2}x}{dt^{2}}+b\frac{dx}{dt}+kx=0$. Same form.`],
+        [r`==Tương ứng==: $q \leftrightarrow x$, $i \leftrightarrow v_x$, $L \leftrightarrow m$, $R \leftrightarrow b$, $\frac1C \leftrightarrow k$.`, r`==Analogy==: $q \leftrightarrow x$, $\text{ }i \leftrightarrow v_{x}$, $\text{ }L \leftrightarrow m$, $\text{ }R \leftrightarrow b$, $\text{ }\frac{1}{C} \leftrightarrow k$.`],
+        [r`==Năng lượng==: $C$ giữ $\frac{q^2}{2C}$ (điện trường), $L$ giữ $\frac12Li^2$ (từ trường), $R$ làm mất $i^2R$ dưới dạng nhiệt.`, r`==Energy==: $C$ stores $\frac{q^{2}}{2C}$ (electric field), $L$ stores $\frac{1}{2}Li^{2}$ (magnetic field), $R$ dissipates $i^{2}R$ as heat.`],
+        [r`==Tắt dần==: biên độ giảm theo $e^{-(R/2L)t}$. $R^2 < 4L/C$ dao động tắt dần, $R^2 = 4L/C$ tắt dần tới hạn, $R^2 > 4L/C$ tắt dần quá mức.`, r`==Damping==: amplitude falls as $e^{-(R/2L)t}$. $R^{2}<4L/C$ underdamped, $R^{2}=4L/C$ critical, $R^{2}>4L/C$ overdamped.`],
+      ],
+      qB: [r`Hệ số phẩm chất Q và sự đánh đổi kỹ thuật`, r`Quality factor Q and its engineering trade-off`],
+      B: [
+        [r`==Định nghĩa †==: $Q = 2\pi \times$ (năng lượng tích trữ ÷ năng lượng mất mỗi chu kỳ) $= \frac{\omega_0L}{R} = \frac1R\sqrt{\frac LC}$.`, r`==Definition †==: $Q=2\pi \times$ (energy stored ÷ energy lost per cycle) $=\frac{\omega_{0}L}{R}=\frac{1}{R}\sqrt{\frac{L}{C}}$.`],
+        [r`==Liên hệ==: $R$ nhỏ → ít tiêu tán → tắt chậm → $Q$ cao → ==dải tần== hẹp $\Delta\omega = \frac{\omega_0}{Q} = \frac RL$.`, r`==Links==: small $R$ → little dissipation → weak damping → high $Q$ → narrow ==bandwidth== $\Delta \omega =\frac{\omega_{0}}{Q}=\frac{R}{L}$.`],
+        [r`==Q cao==: chọn tần số rất tốt và giữ năng lượng lâu, $\tau = \frac LR = \frac{Q}{\omega_0}$, nhưng phản ứng chậm.`, r`==High Q==: sharp frequency selectivity and long energy storage, $\tau =\frac{L}{R}=\frac{Q}{\omega_{0}}$, but slow response.`],
+        [r`==Q thấp==: dải tần rộng và phản ứng nhanh, nhưng chọn lọc kém và mất năng lượng nhanh.`, r`==Low Q==: wide band and fast response, but poor selectivity and quick energy loss.`],
+        [r`==Ứng dụng==: radio cần $Q$ đủ cao để bắt một đài. 5G/6G có kênh rộng nên cần $Q$ vừa phải. Bộ nhớ lượng tử cần $Q$ rất cao.`, r`==Applications==: radio, enough $Q$ to pick one station; 5G/6G, wide channels need moderate $Q$; quantum memory, very high $Q$.`],
+      ],
+    },
+    kh: {
+      y: '18', f: [r`\frac{1}{2}m(v^{2})_{\text{av}}=\frac{3}{2}kT`, r`v_{\text{mp}}=\sqrt{\frac{2kT}{m}}`, r`v_{\text{av}}=\sqrt{\frac{8kT}{\pi m}}`, r`v_{\text{rms}}=\sqrt{\frac{3kT}{m}}`, r`f(v)=4\pi (\frac{m}{2\pi kT})^{3/2}v^{2}e^{-mv^{2}/2kT}`],
+      qA: [r`Giả thiết, ý nghĩa của nhiệt độ, phân bố tốc độ, ba tốc độ`, r`Assumptions, meaning of temperature, speed distribution, three speeds`],
+      A: [
+        [r`==Giả thiết==: rất nhiều phân tử giống nhau, coi như chất điểm, chuyển động hỗn loạn không ngừng, tuân theo định luật Newton, va chạm đàn hồi.`, r`==Assumptions==: very many identical point molecules, in constant random motion, obeying Newton's laws, with elastic collisions.`],
+        [r`==Nhiệt độ==: $T$ đo động năng tịnh tiến trung bình, $\frac12m(v^2)_{\text{av}} = \frac32kT$, như nhau với mọi khí lý tưởng.`, r`==Temperature==: $T$ measures average translational kinetic energy, $\frac{1}{2}m(v^{2})_{\text{av}}=\frac{3}{2}kT$, the same for every ideal gas.`],
+        [r`==Vì sao có phân bố==: va chạm liên tục trao đổi năng lượng, và nhiều bộ vận tốc khác nhau ứng với cùng tổng năng lượng, cùng $T$.`, r`==Why a distribution==: collisions keep exchanging energy, and many sets of velocities share the same total energy and $T$.`],
+        [r`==Hai tốc độ==: $v_{\text{mp}}$ là đỉnh của $f(v)$, quyết định cỡ của đuôi tốc độ cao (khí thoát). $v_{\text{rms}}$ cho $K_{\text{av}}$ và $pV = \frac13Nmv_{\text{rms}}^2$.`, r`==Two speeds==: $v_{\text{mp}}$ is the peak of $f(v)$ and sets the scale of the fast tail (escape); $v_{\text{rms}}$ gives $K_{\text{av}}$ and $pV=\frac{1}{3}Nmv_{\text{rms}}^{2}$.`],
+        [r`==Thứ tự== $v_{\text{mp}} < v_{\text{av}} < v_{\text{rms}}$ (1,41 : 1,60 : 1,73): đuôi dài phía tốc độ cao kéo trung bình lên, còn bình phương làm phân tử nhanh được tính nặng hơn.`, r`==Order== $v_{\text{mp}}<v_{\text{av}}<v_{\text{rms}}$ (1.41 : 1.60 : 1.73): the long fast tail raises the mean, and squaring weights fast molecules more.`],
+      ],
+      qB: [r`Khí thoát qua lỗ nhỏ, dò rò rỉ và tách khí`, r`Effusion, leak detection and gas separation`],
+      B: [
+        [r`==Tốc độ thoát †==: số phân tử trên một đơn vị diện tích, một đơn vị thời gian $= \frac14\,\frac NVv_{\text{av}}$. Phân tử nhiều hơn và nhanh hơn thì trúng lỗ nhiều hơn.`, r`==Effusion rate †==: molecules per area per time $=\frac{1}{4}\,\frac{N}{V}v_{\text{av}}$. More molecules and faster molecules mean more hits on the hole.`],
+        [r`==Nhẹ hơn thì nhanh hơn==: cùng $T$ là cùng động năng trung bình, nên $v_{\text{av}} \propto \frac{1}{\sqrt M}$. He thoát nhanh hơn N₂ khoảng 2,65 lần.`, r`==Lighter is faster==: same $T$ means same average kinetic energy, so $v_{\text{av}}\propto \frac{1}{\sqrt{M}}$. He effuses about 2.65 times faster than N₂.`],
+        [r`==Ảnh hưởng của T==: giữ nguyên $N/V$ thì tốc độ thoát tăng theo $\sqrt T$. Giữ nguyên $p$ thì giảm theo $\frac{1}{\sqrt T}$, vì $\frac NV = \frac{p}{kT}$.`, r`==Effect of T==: at fixed $N/V$ the rate rises as $\sqrt{T}$; at fixed $p$ it falls as $\frac{1}{\sqrt{T}}$, because $\frac{N}{V}=\frac{p}{kT}$.`],
+        [r`==Máy dò rò rỉ==: tín hiệu phụ thuộc loại khí và $T$, không chỉ kích thước lỗ, nên phải hiệu chuẩn. Số đo bằng heli phải quy đổi sang không khí.`, r`==Leak detector==: the signal depends on gas and $T$ as well as hole size, so calibrate it; a helium reading must be converted for air.`],
+        [r`==Chỉ biết áp suất là chưa đủ==: tốc độ thoát $\frac{p}{\sqrt{2\pi mkT}}$ còn cần $m$ và $T$. Phân tử nhanh trúng lỗ nhiều hơn, nên phải lấy trung bình trên toàn bộ $f(v)$.`, r`==Pressure is not enough==: the rate $\frac{p}{\sqrt{2\pi mkT}}$ needs $m$ and $T$ too. Fast molecules hit more often, so average over all of $f(v)$.`],
+      ],
+    },
+    nd: {
+      y: '19', f: [r`\Delta U=Q-W`, r`W=\int_{V_{1}}^{V_{2}}p\,dV`, r`W_{T}=nRT\,\ln \frac{V_{2}}{V_{1}}`, r`W_{\text{ad}}=nC_{V}(T_{1}-T_{2})`, r`pV^{\gamma }=\text{constant}`, r`TV^{\gamma -1}=\text{constant}`],
+      qA: [r`Định luật I; giãn đẳng nhiệt so với giãn đoạn nhiệt`, r`First law; isothermal versus adiabatic expansion`],
+      A: [
+        [r`==Định luật I==: $\Delta U = Q - W$. $Q > 0$: khí ==nhận== nhiệt. $W > 0$: khí ==sinh== công. $\Delta U > 0$: nội năng tăng.`, r`==First law==: $\Delta U=Q-W$. $Q>0$: heat ==into== the gas. $W>0$: work done ==by== the gas. $\Delta U>0$: internal energy rises.`],
+        [r`==Đẳng nhiệt==: $\Delta U = 0$ nên $Q = W = nRT\ln\frac{V_2}{V_1}$. Công lấy từ ==nhiệt nhận vào==, nhờ đó $T$ không đổi.`, r`==Isothermal==: $\Delta U=0$, so $Q=W=nRT\,\ln \frac{V_{2}}{V_{1}}$. The work comes from ==heat absorbed==, which keeps $T$ constant.`],
+        [r`==Đoạn nhiệt==: $Q = 0$ nên $W = -\Delta U = nC_V(T_1 - T_2)$. Công lấy từ ==nội năng==, nên $T$ giảm.`, r`==Adiabatic==: $Q=0$, so $W=-\Delta U=nC_{V}(T_{1}-T_{2})$. The work comes from ==internal energy==, so $T$ falls.`],
+        [r`==Độ dốc trên đồ thị pV==: đẳng nhiệt $-\frac pV$, đoạn nhiệt $-\gamma\frac pV$. Vì $\gamma > 1$ nên ==đường đoạn nhiệt dốc hơn==.`, r`==Slopes on the pV-diagram==: isotherm $-\frac{p}{V}$, adiabat $-\gamma \frac{p}{V}$. Since $\gamma >1$, the ==adiabat is steeper==.`],
+        [r`==Lý do==: không có nhiệt vào, nên $p$ giảm vì $V$ tăng và còn vì $T$ giảm.`, r`==Reason==: with no heat entering, $p$ falls because $V$ grows and also because $T$ drops.`],
+      ],
+      qB: [r`Nén khí, làm mát giữa các cấp và động cơ`, r`Compression, intercooling and engines`],
+      B: [
+        [r`==Nén đoạn nhiệt làm khí nóng lên==: $Q = 0$ và $W < 0$ nên $\Delta U > 0$, và $T_2 = T_1\left(\frac{V_1}{V_2}\right)^{\gamma-1}$.`, r`==Adiabatic compression heats==: $Q=0$ and $W<0$, so $\Delta U>0$ and $T_{2}=T_{1}(\frac{V_{1}}{V_{2}})^{\gamma -1}$.`],
+        [r`==Làm mát giữa các cấp==: khí nguội hơn có thể tích nhỏ hơn, nên cấp sau tốn ít công hơn và ra ở nhiệt độ thấp hơn.`, r`==Intercooling==: cooled gas has a smaller volume, so the next stage needs less work and ends at a lower temperature.`],
+        [r`==Đường đi==: cùng $p_1 \to p_2$, công máy nén nhỏ nhất khi đẳng nhiệt, lớn nhất khi đoạn nhiệt. Lấy bớt nhiệt ra thì gần đẳng nhiệt hơn.`, r`==Path==: for the same $p_{1}\to p_{2}$, compressor work is lowest if isothermal, highest if adiabatic; heat removal moves toward isothermal.`],
+        [r`==Tỉ số nén==: tỉ số cao hơn thì cả công và $T_2$ đều tăng. Không khí 1 → 9 bar từ 300 K: 562 K nếu nén một cấp, 411 K nếu nén hai cấp.`, r`==Compression ratio==: a higher ratio raises both work and $T_{2}$. Air, 1 → 9 bar from 300 K: 562 K in one stage, 411 K in two.`],
+        [r`==Đánh đổi==: động cơ khi giãn nên ==giữ nhiệt== (sinh nhiều công hơn), khi nén nên ==xả nhiệt== (tốn ít công hơn).`, r`==Trade-off==: engine expansion should ==keep heat in== (more work out); compression should ==remove heat== (less work in).`],
+      ],
+    },
+  });
+}

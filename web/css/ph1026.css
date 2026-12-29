@@ -1,0 +1,23 @@
+/* Hình tương tác trong đáp án lý thuyết Vật lý II */
+.ph-lab{color:#223244;background:#f7f9fa;border:1px solid #d3dee4;border-radius:16px;margin:14px 0 20px;padding:16px;container-type:inline-size;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) auto;column-gap:0;font:400 14px/1.5 var(--text)}
+.ph-caption{font-size:15px;font-weight:600;grid-column:1/-1}
+.ph-plot{min-width:0}
+.ph-value{color:#174c69;font:600 15px/1.6 var(--text);font-variant-numeric:tabular-nums}
+.ph-lab svg{width:100%;max-height:270px;display:block;margin:6px auto 8px;font:500 14px var(--text)}
+.ph-tip{color:#415366;font-size:13px}
+.ph-controls{align-self:center;min-width:0;grid-column:1/-1}
+.ph-controls label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 10px;font-size:13px}
+.ph-controls input[type=range]{width:100%;flex-basis:100%;padding:0;cursor:pointer;accent-color:#235679;height:22px;margin:0 0 10px;background:none;box-shadow:none;border:0}
+.ph-controls b{color:#174c69;font-variant-numeric:tabular-nums}
+.ph-presets{display:flex;flex-wrap:wrap;gap:6px}
+.ph-presets button{font-size:12px;font-weight:500;color:#224976;border:1px solid #c3d0dc;background:white;padding:6px 10px;border-radius:10px}
+.ph-presets button[aria-pressed=true],.ph-presets button:hover{background:#224976;color:white}
+.ph-lab details{margin-top:10px;font-size:13px;color:#224976}
+.ph-lab summary{cursor:pointer}
+.ph-lab img{width:100%;max-width:405px;margin:10px auto 0;display:block}
+.ph-table{overflow:auto;margin-bottom:16px}
+.ph-table table{font-size:13px;border-collapse:collapse;width:100%;min-width:0;white-space:normal}
+.ph-table td,.ph-table th{text-align:left;vertical-align:top;padding:7px;border-bottom:1px solid var(--line);white-space:normal}
+.ph-table th,.ph-correction{background:var(--fill)}
+.ph-correction{border-left:3px solid var(--bronze);padding:12px}
+@container (min-width:720px){.ph-plot{grid-column:1;grid-row:2}.ph-controls{margin-left:16px;grid-column:2;grid-row:2;width:31cqw}}
