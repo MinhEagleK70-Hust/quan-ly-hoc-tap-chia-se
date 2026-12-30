@@ -1,7 +1,7 @@
 /* Trợ lý Gemini: mở được ở mọi trang. Công cụ xem thì chạy ngay, công cụ sửa thì chờ người dùng bấm Đồng ý.
    Gemini chỉ đưa ra tên công cụ và tham số, mọi kiểm tra và thay đổi do mã dưới đây làm. */
 const AG_HIST_KEY = 'e16-agent-hist', AG_HIST_MAX = 30;
-const AG = { open: false, id: '', hist: false, msgs: [], steps: [], docs: [], sent: [], run: null, wait: null, draft: '', note: '', dirty: false };
+const AG = { open: false, id: '', hist: false, pick: false, msgs: [], steps: [], docs: [], sent: [], run: null, wait: null, draft: '', note: '', dirty: false };
 let AG_HIST = [];
 try {
   const saved = JSON.parse(localStorage.getItem(AG_HIST_KEY) || '[]');
@@ -172,7 +172,7 @@ async function tell(q, attach = false) {
   const label = photos.length ? `[${photos.length} ảnh]` : '';
   const input = { type: 'user_input', content: [{ type: 'text', text: (AG.note || '') + (q || 'Hãy giải thích nội dung ảnh mình vừa gửi.') }] };
   const run = AG.run = new AbortController();
-  AG.draft = ''; AG.note = ''; AG.hist = false;
+  AG.draft = ''; AG.note = ''; AG.hist = false; AG.pick = false;
   if (!AG.id) AG.id = uid();
   AG.msgs.push({ r: 'u', t: [label, q].filter(Boolean).join(' ') });
   AG.steps.push(input); AG.dirty = true; trim(); drawAgent(true);
@@ -296,7 +296,12 @@ const agentPanel = (() => {
     const tray = $('.ag-photos', box);
     if (!tray) return;
     tray.hidden = !photos.length;
-    $('.ag-hint', box).innerHTML = ico(IC.img) + (photos.length ? `Gửi kèm ${photos.length} ảnh tới Gemini` : 'Ctrl+V để dán ảnh');
+    const hint = $('.ag-hint', box);
+    if (hint) {
+      hint.innerHTML = ico(IC.img) + (photos.length ? `<span>${photos.length} ảnh</span>` : '<span>Ctrl+V</span>');
+      hint.classList.toggle('has', !!photos.length);
+      hint.title = photos.length ? `Sẽ gửi kèm ${photos.length} ảnh tới Gemini` : 'Ctrl+V để dán tối đa 4 ảnh';
+    }
     tray.innerHTML = photos.map((img, i) => `<div class="ag-photo">
       <button type="button" data-photo="${i}" aria-label="Xem ảnh ${i + 1}"><img src="${esc(img.src)}" alt=""></button>
       <button type="button" data-remove="${i}" aria-label="Bỏ ảnh ${i + 1}" title="Bỏ ảnh">${ico(I.x)}</button>
@@ -366,6 +371,21 @@ const agentPanel = (() => {
 })();
 
 const AG_CLOCK = 'M12 7.5v4.5l3 1.8M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9M4.5 4.8V9h4.2';
+const AG_SPARK = '<svg class="ico ag-sp" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2q1.2 8.8 10 10-8.8 1.2-10 10-1.2-8.8-10-10Q10.8 10.8 12 2Z"/></svg>';
+function agModelLabel() {
+  const info = modelInfo(AI.model), name = info ? info[2] : near(AI.model, 18);
+  return `${AG_SPARK}<b>${esc(name)}</b><span>${esc(thinkName(clampThink(AI.model, AI.think)))}</span>${ico(I.more)}`;
+}
+function agModelPop() {
+  const list = MODELS.filter(m => m[0]), custom = !modelInfo(AI.model), curThink = clampThink(AI.model, AI.think), allowed = modelThinks(AI.model);
+  const rows = list.map(([id, , short, desc, tier]) => `<button type="button" class="ag-mrow${id === AI.model ? ' on' : ''}" data-a="agsetm" data-v="${esc(id)}">${AG_SPARK}<span class="ag-mn"><b>Gemini ${esc(short)}</b><small>${esc(desc)}</small></span><em class="ag-tag ${tier}">${tier === 'free' ? 'Miễn phí' : 'Trả phí'}</em>${id === AI.model ? ico(I.ok) : ''}</button>`).join('')
+    + (custom ? `<button type="button" class="ag-mrow on" data-a="agsetm" data-v="${esc(AI.model)}">${AG_SPARK}<span class="ag-mn"><b>${esc(AI.model)}</b><small>Tự nhập</small></span>${ico(I.ok)}</button>` : '');
+  const levels = THINKS.filter(([v]) => allowed.includes(v)).map(([v, en, vi]) => `<button type="button" class="ag-topt${v === curThink ? ' on' : ''}" data-a="agsett" data-v="${v}" title="${vi}">${en}</button>`).join('');
+  return `<div class="ag-mpop" role="dialog" aria-label="Chọn model và mức độ suy luận">
+    <div class="ag-msec"><div class="ag-mhd"><span>Model Gemini</span>${btn('agkey', 'Tự nhập mã / Khóa', 'link')}</div><div class="ag-mlist">${rows}</div></div>
+    <div class="ag-msec"><div class="ag-mhd"><span>Mức độ suy luận</span><small>${esc(THINKS.find(x => x[0] === curThink)?.[2] || '')}</small></div><div class="ag-tgrid">${levels}</div><p class="ag-mnote">Một khóa Google AI Studio dùng chung cho mọi model miễn phí.</p></div>
+  </div>`;
+}
 function agWhen(t) {
   const d = new Date(t), hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`, gap = dayNum(iso()) - dayNum(iso(d));
   if (gap <= 0) return `Hôm nay, ${hm}`;
@@ -389,7 +409,7 @@ function drawAgent(end) {
   <div class="agm" aria-live="polite">${AG.hist ? agHistView() : `${AG.msgs.length ? AG.msgs.map(bubble).join('') : `<div class="hello"><p>Gemini xem được lịch${nbOn ? ', môn học và notebook' : ' và môn học'} của bạn. Muốn thay đổi gì, nó sẽ hỏi bạn trước.</p><div>${ASK.map(q => btn('agask', q, 'pill thin', q)).join('')}</div>${recent}</div>`}${AG.run && !AG.wait ? '<p class="wait">Đang làm</p>' : ''}`}</div>
   ${AG.hist ? '' : `${AI.key ? '' : `<div class="need"><p>Cần khóa Gemini để dùng trợ lý.</p>${btn('aiset', 'Thêm khóa', 'pill dark')}</div>`}
   <div class="ag-photos" hidden></div>
-  <form data-f="agent" class="compose"><textarea id="agq" name="q" rows="1" placeholder="Nhờ hoặc hỏi bất cứ điều gì" aria-label="Tin nhắn cho trợ lý" maxlength="4000">${esc(AG.draft)}</textarea><div><span class="ag-hint" aria-live="polite" title="Dán tối đa 4 ảnh. Nhấn Enter hoặc bấm Gửi để gửi ảnh cho Gemini."></span>${AG.run ? btn('agstop', ico(IC.stop), 'round dark', '', 'aria-label="Dừng"') : `<button class="round dark" aria-label="Gửi">${ico(IC.send)}</button>`}</div></form>`}
+  <div class="ag-foot">${AG.pick ? agModelPop() : ''}<form data-f="agent" class="compose"><textarea id="agq" name="q" rows="1" placeholder="Nhờ hoặc hỏi bất cứ điều gì" aria-label="Tin nhắn cho trợ lý" maxlength="4000">${esc(AG.draft)}</textarea><div><div class="ag-bar"><button type="button" class="ag-mpick${AG.pick ? ' on' : ''}" data-a="agmod" aria-expanded="${AG.pick}" title="Đổi model Gemini và mức độ suy luận">${agModelLabel()}</button><span class="ag-hint" aria-live="polite" title="Ctrl+V để dán tối đa 4 ảnh"></span></div>${AG.run ? btn('agstop', ico(IC.stop), 'round dark', '', 'aria-label="Dừng"') : `<button class="round dark" aria-label="Gửi">${ico(IC.send)}</button>`}</div></form></div>`}
   <span class="ag-grip" data-corner="nw" title="Kéo để đổi kích thước"></span>
   <span class="ag-grip" data-corner="ne" title="Kéo để đổi kích thước"></span>
   <span class="ag-grip" data-corner="sw" title="Kéo để đổi kích thước"></span>
@@ -405,8 +425,23 @@ function agStopRun() {
 }
 const AH = {
   agmin: agentPanel.minimize, agback: agentPanel.closePhoto,
-  agent() { if (AG.open) agentPanel.clearPhotos(); AG.open = !AG.open; if (!AG.open) AG.hist = false; drawAgent(AG.open); if (!AG.open) $('#top [data-a=agent]')?.focus(); },
-  aghist() { AG.hist = !AG.hist; drawAgent(); },
+  agent() { if (AG.open) agentPanel.clearPhotos(); AG.open = !AG.open; if (!AG.open) { AG.hist = false; AG.pick = false; } drawAgent(AG.open); if (!AG.open) $('#top [data-a=agent]')?.focus(); },
+  aghist() { AG.hist = !AG.hist; AG.pick = false; drawAgent(); },
+  agmod() { AG.pick = !AG.pick; drawAgent(); },
+  agkey() { AG.pick = false; drawAgent(); A.aiset(); },
+  agsetm(id) {
+    if (!id) return;
+    AI.model = id;
+    AI.think = clampThink(id, AI.think);
+    saveAI();
+    drawAgent();
+  },
+  agsett(level) {
+    AI.think = clampThink(AI.model, level);
+    saveAI();
+    AG.pick = false;
+    drawAgent();
+  },
   agload(id) {
     const h = AG_HIST.find(x => x.id === id);
     if (!h) return;
@@ -414,7 +449,7 @@ const AH = {
       agStopRun(); agentPanel.clearPhotos(); UNDO.clear();
       Object.assign(AG, { id: h.id, msgs: JSON.parse(JSON.stringify(h.msgs)), steps: JSON.parse(JSON.stringify(h.steps || [])), docs: [...(h.docs || [])], sent: [...(h.sent || [])], draft: '', note: '', dirty: false });
     }
-    AG.hist = false; drawAgent(true);
+    AG.hist = false; AG.pick = false; drawAgent(true);
   },
   agdel(id) {
     const i = AG_HIST.findIndex(x => x.id === id);
@@ -431,14 +466,15 @@ const AH = {
     const prev = AG_HIST.slice();
     AG_HIST = []; saveAgHist();
     agStopRun(); agentPanel.clearPhotos(); UNDO.clear();
-    Object.assign(AG, { id: '', hist: false, msgs: [], steps: [], docs: [], sent: [], draft: '', note: '', dirty: false });
+    Object.assign(AG, { id: '', hist: false, pick: false, msgs: [], steps: [], docs: [], sent: [], draft: '', note: '', dirty: false });
     drawAgent(true);
     toast('Đã xóa toàn bộ lịch sử.', () => { AG_HIST = prev; saveAgHist(); AG.hist = true; drawAgent(); });
   },
   agask(q) { tell(q); }, agyes() { AG.wait?.(true); }, agno() { AG.wait?.(false); }, agstop() { AG.run?.abort(); AG.wait?.(false); },
-  agnew() { if (AG.msgs.length) syncAgHist(false); agentPanel.clearPhotos(); agStopRun(); Object.assign(AG, { id: '', hist: false, msgs: [], steps: [], docs: [], sent: [], draft: '', note: '', dirty: false }); UNDO.clear(); drawAgent(true); },
+  agnew() { if (AG.msgs.length) syncAgHist(false); agentPanel.clearPhotos(); agStopRun(); Object.assign(AG, { id: '', hist: false, pick: false, msgs: [], steps: [], docs: [], sent: [], draft: '', note: '', dirty: false }); UNDO.clear(); drawAgent(true); },
   agundo(id) { const [a, b] = UNDO.get(id); if (JSON.stringify(S) !== b) return toast('Dữ liệu đã đổi sau đó nên không hoàn tác được nữa.'); S = JSON.parse(a); save(); UNDO.delete(id); const m = AG.msgs.find(m => m.id === id); m.undone = true; AG.note = '(Tôi đã bấm Hoàn tác thay đổi vừa rồi.) '; AG.dirty = true; keep(); drawAgent(); toast('Đã hoàn tác.'); },
 };
 const FH = { agent(f, d) { const q = d.get('q').trim(); if (q || agentPanel.count) tell(q, true); } };
+addEventListener('click', e => { if (AG.pick && !e.target.closest('.ag-mpop, .ag-mpick')) { AG.pick = false; drawAgent(); } });
 addEventListener('input', e => { const t = e.target; if (t.id === 'agq') { AG.draft = t.value; t.style.height = 'auto'; t.style.height = Math.min(160, t.scrollHeight) + 'px'; } });
-addEventListener('keydown', e => { if (e.target.id === 'agq' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.target.form.requestSubmit(); } if (e.key === 'Escape' && AG.open && !$('#dlg').open && e.target.closest('#agent')) { if (agentPanel.closePhoto()) return; if (AG.hist) return A.aghist(); A.agent(); } });
+addEventListener('keydown', e => { if (e.target.id === 'agq' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.target.form.requestSubmit(); } if (e.key === 'Escape' && AG.open && !$('#dlg').open && e.target.closest('#agent')) { if (agentPanel.closePhoto()) return; if (AG.pick) { AG.pick = false; drawAgent(); return; } if (AG.hist) return A.aghist(); A.agent(); } });
