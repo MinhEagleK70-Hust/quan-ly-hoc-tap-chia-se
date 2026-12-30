@@ -7,8 +7,6 @@ const MODELS = [
   ['gemini-4-hydrogen', 'Gemini 4 Hydrogen (miễn phí, nhanh)', 'Hydrogen', 'Nhanh', 'free', ['minimal', 'low', 'medium', 'high', 'xhigh']],
   ['gemini-3.8-flash', 'Gemini 3.8 Flash (miễn phí, cân bằng)', 'Flash 3.8', 'Cân bằng', 'free', ['minimal', 'low', 'medium', 'high']],
   ['gemini-3.5-flash-lite', 'Gemini 3.5 Flash-Lite (miễn phí, siêu nhanh)', 'Flash-Lite 3.5', 'Siêu nhanh', 'free', ['minimal', 'low', 'medium', 'high']],
-  ['gemini-4-neon', 'Gemini 4 Neon (cần khóa trả phí)', 'Neon', 'Suy luận sâu', 'paid', ['low', 'medium', 'high', 'xhigh']],
-  ['gemini-4-carbon', 'Gemini 4 Carbon (cần khóa trả phí)', 'Carbon', 'Mạnh nhất', 'paid', ['low', 'medium', 'high']],
   ['', 'Model khác, tự nhập mã'],
 ];
 const THINKS = [
